@@ -5,7 +5,13 @@
     "version": "0.3.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "ios": { "supportsTablet": true },
-    "android": { "edgeToEdgeEnabled": true }
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.bertin18.vivabem"
+    },
+    "android": {
+      "edgeToEdgeEnabled": true,
+      "package": "com.bertin18.vivabem"
+    }
   }
 }
