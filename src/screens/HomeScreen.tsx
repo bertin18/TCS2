@@ -13,7 +13,8 @@ type HomeScreenProps = {
 };
 
 export function HomeScreen({ name, habits, goals, meals, goTo }: HomeScreenProps) {
-  const today = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
+  const formatted = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
+  const today = formatted.charAt(0).toUpperCase() + formatted.slice(1);
 
   return (
     <View style={styles.content}>
@@ -27,7 +28,7 @@ export function HomeScreen({ name, habits, goals, meals, goTo }: HomeScreenProps
       </View>
       <Card style={styles.hero}>
         <Text style={styles.heroLabel}>RESUMO DE HOJE</Text>
-        <Text accessibilityRole="header" style={styles.heroTitle}>Cada passo conta 🌿</Text>
+        <Text accessibilityRole="header" style={styles.heroTitle}>Cada passo conta</Text>
         <Text style={styles.heroText}>
           Você tem {meals.length} {meals.length === 1 ? 'refeição registrada' : 'refeições registradas'} hoje.
         </Text>
@@ -108,7 +109,7 @@ function ProgressRow({ label, unit, value, goal, current, target }: ProgressRowP
 const styles = StyleSheet.create({
   content: { gap: 20 },
   heading: { gap: 9 },
-  eyebrow: { color: colors.green, fontSize: 14, fontWeight: '700', textTransform: 'capitalize' },
+  eyebrow: { color: colors.green, fontSize: 14, fontWeight: '700' },
   hero: { backgroundColor: colors.forest, borderColor: colors.forest, padding: 24, gap: 13 },
   heroLabel: { color: colors.lime, fontWeight: '800', letterSpacing: 1.4, fontSize: 14 },
   heroTitle: { color: '#FFFFFF', fontSize: 27, fontWeight: '800' },

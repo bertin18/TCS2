@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type Rea
 import { ActivityIndicator, Alert, AppState, BackHandler, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import type { Session } from '@supabase/supabase-js';
 import { localDateKey, mealsForDate, totalHabitsForDate, type Goals, type HabitKind } from './data';
 import { HomeScreen } from './screens/HomeScreen';
@@ -17,10 +18,11 @@ import { createMemoryRepository, createSupabaseRepository, type Repository, type
 import { supabase } from './services/supabase';
 import { colors } from './theme';
 
-const tabs: { name: Screen; icon: string }[] = [
-  { name: 'Início', icon: '⌂' }, { name: 'Alimentação', icon: '◉' },
-  { name: 'Hábitos', icon: '◌' }, { name: 'Evolução', icon: '▥' },
-];
+// Ícone preenchido na aba ativa e só contorno nas demais, para não depender apenas da cor.
+const tabs = [
+  { name: 'Início', icon: 'home' }, { name: 'Alimentação', icon: 'restaurant' },
+  { name: 'Hábitos', icon: 'fitness' }, { name: 'Evolução', icon: 'stats-chart' },
+] as const satisfies readonly { name: Screen; icon: string }[];
 
 function EntryFrame({ children }: { children: ReactNode }) {
   return <SafeAreaView style={styles.safe}><StatusBar style="dark" />
@@ -222,7 +224,9 @@ function Notebook({ repository, demo, onExit }: { repository: Repository; demo: 
     {tabs.map(tab => <Pressable key={tab.name} accessibilityRole="tab" accessibilityLabel={tab.name}
       accessibilityState={{ selected: screen === tab.name }} onPress={() => goTo(tab.name)}
       style={({ pressed }) => [styles.tab, wrapTabs && styles.wrappedTab, screen === tab.name && styles.selectedTab, pressed && styles.pressed]}>
-      <Text accessible={false} importantForAccessibility="no" style={styles.tabIcon}>{tab.icon}</Text>
+      <View accessible={false} importantForAccessibility="no" accessibilityElementsHidden>
+        <Ionicons name={screen === tab.name ? tab.icon : `${tab.icon}-outline`} size={24} color={colors.forest} />
+      </View>
       <Text style={[styles.tabText, screen === tab.name && styles.active]}>{tab.name}</Text>
     </Pressable>)}
   </View>;
@@ -260,7 +264,6 @@ const styles = StyleSheet.create({
   wrappedTab: { flexBasis: '45%' },
   selectedTab: { borderTopColor: colors.forest, backgroundColor: colors.mint },
   pressed: { backgroundColor: colors.pressed },
-  tabIcon: { color: colors.forest, fontSize: 22 },
   tabText: { color: colors.muted, fontSize: 14, textAlign: 'center', fontWeight: '600' },
   active: { color: colors.forest, fontWeight: '900', textDecorationLine: 'underline' },
 });

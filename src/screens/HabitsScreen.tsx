@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Button, Card, Feedback, Field, Progress, ScreenTitle, SectionTitle, textStyles } from '../components/UI';
 import type { Goals, HabitKind, Habits } from '../data';
 import { colors } from '../theme';
@@ -89,7 +90,7 @@ export function HabitsScreen({ habits, goals, saveHabit, onDirtyChange, onBusyCh
     <View style={styles.content}>
       <ScreenTitle title="Hábitos" subtitle="Acompanhe água, descanso e movimento." />
       <Card style={styles.waterCard}>
-        <Text style={styles.emoji} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">💧</Text>
+        <View style={styles.badge} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants"><Ionicons name="water" size={22} color={colors.forest} /></View>
         <SectionTitle title="Hidratação" />
         <Text style={styles.number}>
           {habits.water.toLocaleString('pt-BR')} <Text style={styles.unit}>ml de {goals.water.toLocaleString('pt-BR')} ml</Text>
@@ -102,7 +103,7 @@ export function HabitsScreen({ habits, goals, saveHabit, onDirtyChange, onBusyCh
       </Card>
       <SectionTitle title="Outros registros" />
       <Card>
-        <Text style={styles.emoji} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">🌙</Text>
+        <View style={styles.badge} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants"><Ionicons name="moon" size={22} color={colors.forest} /></View>
         <SectionTitle title="Sono" />
         <Text style={textStyles.muted}>Hoje: {habits.sleep.toLocaleString('pt-BR')} h · Meta: {goals.sleep.toLocaleString('pt-BR')} h</Text>
         <Field
@@ -122,7 +123,7 @@ export function HabitsScreen({ habits, goals, saveHabit, onDirtyChange, onBusyCh
         {feedback.sleep ? <Feedback message={feedback.sleep} /> : null}
       </Card>
       <Card>
-        <Text style={styles.emoji} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">☀️</Text>
+        <View style={styles.badge} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants"><Ionicons name="walk" size={22} color={colors.forest} /></View>
         <SectionTitle title="Atividade física" />
         <Text style={textStyles.muted}>Hoje: {habits.activity.toLocaleString('pt-BR')} min · Meta: {goals.activity.toLocaleString('pt-BR')} min</Text>
         <Field
@@ -148,7 +149,7 @@ export function HabitsScreen({ habits, goals, saveHabit, onDirtyChange, onBusyCh
 const styles = StyleSheet.create({
   content: { gap: 18 },
   waterCard: { backgroundColor: '#EDF6F5' },
-  emoji: { fontSize: 27 },
+  badge: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.mint, alignItems: 'center', justifyContent: 'center' },
   number: { color: colors.forest, fontSize: 32, fontWeight: '800' },
   unit: { color: colors.muted, fontSize: 15, fontWeight: '500' },
 });
