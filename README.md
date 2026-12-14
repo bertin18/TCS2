@@ -20,7 +20,7 @@ As metas iniciais são sugestões pessoais editáveis. Não atribuímos valores 
 
 ## Tecnologias
 
-React Native, Expo SDK 57 e TypeScript. Supabase Auth e PostgreSQL para persistência quando configurados; hospedagem planejada no Supabase Cloud Free. Testes com Node.js e PGlite para validar SQL e acesso entre contas.
+React Native, Expo SDK 58 e TypeScript. Supabase Auth e PostgreSQL para persistência quando configurados; hospedagem planejada no Supabase Cloud Free. Testes com Node.js e PGlite para validar SQL e acesso entre contas.
 
 ## Executar
 

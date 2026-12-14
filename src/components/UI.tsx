@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import {
   AccessibilityInfo, Platform, Pressable, StyleSheet, Text, TextInput, View,
   type StyleProp, type ViewStyle,
@@ -10,7 +10,7 @@ export function Card({ children, style }: { children: ReactNode; style?: StylePr
 }
 
 export function ScreenTitle({ title, subtitle }: { title: string; subtitle?: string }) {
-  const titleRef = useRef<Text>(null);
+  const titleRef = useRef<ComponentRef<typeof Text>>(null);
   const focused = useRef(false);
   const frame = useRef<number | null>(null);
   useEffect(() => () => { if (frame.current !== null) cancelAnimationFrame(frame.current); }, []);

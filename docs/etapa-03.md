@@ -71,7 +71,7 @@ Os três hábitos usam uma tabela comum porque compartilham autoria, data e estr
 
 ## Execução
 
-Use Node.js 24, npm e Expo Go compatível com o SDK 57. Na raiz:
+Use Node.js 24, npm e Expo Go compatível com o SDK 58. Na raiz:
 
 ```sh
 npm ci
